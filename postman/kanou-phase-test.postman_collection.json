@@ -1,0 +1,99 @@
+{
+  "info": {
+    "name": "Kanou · phase de test",
+    "description": "Contrat API inscriptions APK (FastAPI).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:8000" }
+  ],
+  "item": [
+    {
+      "name": "Santé",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Compteurs",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/compteurs"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200', () => pm.response.to.have.status(200));",
+              "const j = pm.response.json();",
+              "pm.test('champs quotas', () => {",
+              "  pm.expect(j).to.have.keys('hommes','femmes','maxHommes','maxFemmes','restantsHommes','restantsFemmes');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Inscription OK",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"pseudo\": \"Test.K\",\n  \"whatsapp\": \"+22670009988\",\n  \"email\": \"test.k@exemple.com\",\n  \"genre\": \"homme\"\n}"
+        },
+        "url": "{{baseUrl}}/api/inscriptions"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200', () => pm.response.to.have.status(200));",
+              "const j = pm.response.json();",
+              "pm.test('ok ou doublon', () => {",
+              "  pm.expect(['ok','error'].some(k => k in j || j.ok === true || j.ok === false)).to.be.true;",
+              "  pm.expect(j).to.have.property('ok');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Inscription invalide",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"pseudo\": \"\",\n  \"whatsapp\": \"12\",\n  \"email\": \"pas-un-mail\",\n  \"genre\": \"\"\n}"
+        },
+        "url": "{{baseUrl}}/api/inscriptions"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('200 métier', () => pm.response.to.have.status(200));",
+              "const j = pm.response.json();",
+              "pm.test('invalide', () => {",
+              "  pm.expect(j.ok).to.eql(false);",
+              "  pm.expect(j.error).to.eql('invalide');",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
