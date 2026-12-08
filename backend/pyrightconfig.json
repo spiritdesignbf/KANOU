@@ -1,0 +1,13 @@
+{
+  "include": ["app", "scripts"],
+  "exclude": [".venv", "data", "**/__pycache__"],
+  "venvPath": ".",
+  "venv": ".venv",
+  "stubPath": "typings",
+  "pythonVersion": "3.14",
+  "pythonPlatform": "Windows",
+  "typeCheckingMode": "basic",
+  "reportMissingImports": "none",
+  "reportMissingModuleSource": "none",
+  "reportMissingTypeStubs": "none"
+}

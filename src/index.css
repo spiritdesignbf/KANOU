@@ -1,0 +1,77 @@
+:root {
+  /* Kanou palette */
+  --violet-950: #1d0b21;
+  --violet-800: #4a1a52;
+  --violet-600: #6b2a74;
+  --violet-500: #82368c;
+  --violet-300: #c38fcb;
+  --violet-100: #f4e8f5;
+
+  --rouge-700: #b8050f;
+  --rouge-500: #e30613;
+  --rouge-100: #fde6e7;
+
+  --bleu-500: #4384c5;
+  --bleu-100: #e6f0fa;
+
+  --sable-50: #fcf8f5;
+  --sable-100: #f5ede8;
+  --sable-200: #e9dcd6;
+  --sable-500: #6e5a66;
+  --sable-900: #241420;
+
+  --white: #ffffff;
+  --line-strong: #c9b8c2;
+
+  --font-display: 'Anybody', 'Noto Sans', system-ui, sans-serif;
+  --font-body: 'Noto Sans', 'Segoe UI', system-ui, sans-serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --shadow-float:
+    0 18px 40px rgb(36 20 32 / 0.12),
+    0 2px 8px rgb(36 20 32 / 0.06);
+  --shadow-phone:
+    0 22px 48px rgb(29 11 33 / 0.28),
+    0 4px 12px rgb(29 11 33 / 0.12);
+
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--white);
+  background: var(--violet-500);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  min-width: 320px;
+}
+
+img {
+  max-width: 100%;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--bleu-500);
+  outline-offset: 2px;
+}
